@@ -179,6 +179,8 @@ import type {
   TemplatesGetResponses,
   TemplatesListResponses,
   TextPartInput,
+  ThreadGetResponses,
+  ThreadListResponses,
   ToolIdsErrors,
   ToolIdsResponses,
   ToolListErrors,
@@ -1978,6 +1980,74 @@ export class Permission extends HeyApiClient {
     const params = buildClientParams([parameters], [{ args: [{ in: "query", key: "directory" }] }])
     return (options?.client ?? this.client).get<PermissionListResponses, unknown, ThrowOnError>({
       url: "/permission",
+      ...options,
+      ...params,
+    })
+  }
+}
+
+export class Thread extends HeyApiClient {
+  /**
+   * List compatible threads
+   *
+   * Read legacy OpenCode sessions as RailWise runtime thread summaries.
+   */
+  public list<ThrowOnError extends boolean = false>(
+    parameters?: {
+      directory?: string
+      limit?: number
+      search?: string
+      include_archived?: boolean
+      archived_only?: boolean
+    },
+    options?: Options<never, ThrowOnError>,
+  ) {
+    const params = buildClientParams(
+      [parameters],
+      [
+        {
+          args: [
+            { in: "query", key: "directory" },
+            { in: "query", key: "limit" },
+            { in: "query", key: "search" },
+            { in: "query", key: "include_archived" },
+            { in: "query", key: "archived_only" },
+          ],
+        },
+      ],
+    )
+    return (options?.client ?? this.client).get<ThreadListResponses, unknown, ThrowOnError>({
+      url: "/v1/threads",
+      ...options,
+      ...params,
+    })
+  }
+
+  /**
+   * Get compatible thread
+   *
+   * Read a legacy OpenCode session as a RailWise runtime thread detail.
+   */
+  public get<ThrowOnError extends boolean = false>(
+    parameters: {
+      threadID: string
+      directory?: string
+    },
+    options?: Options<never, ThrowOnError>,
+  ) {
+    const params = buildClientParams(
+      [parameters],
+      [
+        {
+          args: [
+            { in: "path", key: "threadID" },
+            { in: "query", key: "directory" },
+          ],
+        },
+      ],
+    )
+    return (options?.client ?? this.client).get<ThreadGetResponses, unknown, ThrowOnError>({
+      url: "/v1/threads/{threadID}",
       ...options,
       ...params,
     })
@@ -4007,6 +4077,11 @@ export class RailwiseClient extends HeyApiClient {
   private _permission?: Permission
   get permission(): Permission {
     return (this._permission ??= new Permission({ client: this.client }))
+  }
+
+  private _thread?: Thread
+  get thread(): Thread {
+    return (this._thread ??= new Thread({ client: this.client }))
   }
 
   private _question?: Question

@@ -4247,6 +4247,323 @@ export type PermissionRespondResponses = {
 
 export type PermissionRespondResponse = PermissionRespondResponses[keyof PermissionRespondResponses]
 
+export type ThreadListData = {
+  body?: never
+  path?: never
+  query?: {
+    directory?: string
+    limit?: number
+    search?: string
+    include_archived?: boolean
+    archived_only?: boolean
+  }
+  url: "/v1/threads"
+}
+
+export type ThreadListResponses = {
+  /**
+   * Thread summaries
+   */
+  200: {
+    threads: Array<{
+      id: string
+      title: string
+      workspace: string
+      model: string
+      mode: "agent" | "plan"
+      status: "idle" | "running" | "archived" | "deleted"
+      domain?: "code" | "write" | "design" | "engineering" | "flow" | "claw"
+      projectId?: string
+      parentThreadId?: string
+      createdAt: string
+      updatedAt: string
+      relation?: "primary" | "fork" | "side"
+      messageCount?: number
+      preview?: string
+    }>
+  }
+}
+
+export type ThreadListResponse = ThreadListResponses[keyof ThreadListResponses]
+
+export type ThreadGetData = {
+  body?: never
+  path: {
+    threadID: string
+  }
+  query?: {
+    directory?: string
+  }
+  url: "/v1/threads/{threadID}"
+}
+
+export type ThreadGetResponses = {
+  /**
+   * Thread detail
+   */
+  200: {
+    id: string
+    title: string
+    workspace: string
+    model: string
+    mode: "agent" | "plan"
+    status: "idle" | "running" | "archived" | "deleted"
+    domain?: "code" | "write" | "design" | "engineering" | "flow" | "claw"
+    projectId?: string
+    parentThreadId?: string
+    createdAt: string
+    updatedAt: string
+    relation?: "primary" | "fork" | "side"
+    messageCount?: number
+    preview?: string
+    turns?: Array<{
+      id: string
+      threadId: string
+      status: "queued" | "running" | "completed" | "failed" | "aborted"
+      prompt: string
+      model?: string
+      mode?: "agent" | "plan"
+      createdAt: string
+      startedAt?: string
+      finishedAt?: string
+      items?: Array<
+        | {
+            id: string
+            threadId: string
+            turnId: string
+            role: "user"
+            status: "pending" | "running" | "completed" | "failed" | "aborted"
+            createdAt: string
+            finishedAt?: string
+            kind: "user_message"
+            text: string
+            displayText?: string
+            attachmentIds?: Array<string>
+          }
+        | {
+            id: string
+            threadId: string
+            turnId: string
+            role: "assistant"
+            status: "pending" | "running" | "completed" | "failed" | "aborted"
+            createdAt: string
+            finishedAt?: string
+            kind: "assistant_text"
+            text: string
+          }
+        | {
+            id: string
+            threadId: string
+            turnId: string
+            role: "assistant"
+            status: "pending" | "running" | "completed" | "failed" | "aborted"
+            createdAt: string
+            finishedAt?: string
+            kind: "assistant_reasoning"
+            text: string
+          }
+        | {
+            id: string
+            threadId: string
+            turnId: string
+            role: "assistant"
+            status: "pending" | "running" | "completed" | "failed" | "aborted"
+            createdAt: string
+            finishedAt?: string
+            kind: "tool_call"
+            toolName: string
+            callId: string
+            toolKind?: "tool_call" | "command_execution" | "file_change"
+            arguments: {
+              [key: string]: unknown
+            }
+            summary?: string
+          }
+        | {
+            id: string
+            threadId: string
+            turnId: string
+            role: "tool"
+            status: "pending" | "running" | "completed" | "failed" | "aborted"
+            createdAt: string
+            finishedAt?: string
+            kind: "tool_result"
+            toolName: string
+            callId: string
+            toolKind?: "tool_call" | "command_execution" | "file_change"
+            output: unknown
+            isError?: boolean
+          }
+        | {
+            id: string
+            threadId: string
+            turnId: string
+            role: "system"
+            status: "pending" | "allowed" | "denied" | "expired"
+            createdAt: string
+            finishedAt?: string
+            kind: "approval"
+            approvalId: string
+            toolName: string
+            summary: string
+          }
+        | {
+            id: string
+            threadId: string
+            turnId: string
+            role: "system"
+            status: "pending" | "running" | "completed" | "failed" | "aborted"
+            createdAt: string
+            finishedAt?: string
+            kind: "user_input"
+            inputId: string
+            prompt: string
+            questions?: Array<{
+              id: string
+              question: string
+              options: Array<{
+                label: string
+                description: string
+              }>
+            }>
+          }
+        | {
+            id: string
+            threadId: string
+            turnId: string
+            role: "system"
+            status: "pending" | "running" | "completed" | "failed" | "aborted"
+            createdAt: string
+            finishedAt?: string
+            kind: "error"
+            message: string
+            code?: string
+            details?: unknown
+          }
+      >
+      error?: string
+    }>
+    conversationItems?: Array<
+      | {
+          id: string
+          threadId: string
+          turnId: string
+          role: "user"
+          status: "pending" | "running" | "completed" | "failed" | "aborted"
+          createdAt: string
+          finishedAt?: string
+          kind: "user_message"
+          text: string
+          displayText?: string
+          attachmentIds?: Array<string>
+        }
+      | {
+          id: string
+          threadId: string
+          turnId: string
+          role: "assistant"
+          status: "pending" | "running" | "completed" | "failed" | "aborted"
+          createdAt: string
+          finishedAt?: string
+          kind: "assistant_text"
+          text: string
+        }
+      | {
+          id: string
+          threadId: string
+          turnId: string
+          role: "assistant"
+          status: "pending" | "running" | "completed" | "failed" | "aborted"
+          createdAt: string
+          finishedAt?: string
+          kind: "assistant_reasoning"
+          text: string
+        }
+      | {
+          id: string
+          threadId: string
+          turnId: string
+          role: "assistant"
+          status: "pending" | "running" | "completed" | "failed" | "aborted"
+          createdAt: string
+          finishedAt?: string
+          kind: "tool_call"
+          toolName: string
+          callId: string
+          toolKind?: "tool_call" | "command_execution" | "file_change"
+          arguments: {
+            [key: string]: unknown
+          }
+          summary?: string
+        }
+      | {
+          id: string
+          threadId: string
+          turnId: string
+          role: "tool"
+          status: "pending" | "running" | "completed" | "failed" | "aborted"
+          createdAt: string
+          finishedAt?: string
+          kind: "tool_result"
+          toolName: string
+          callId: string
+          toolKind?: "tool_call" | "command_execution" | "file_change"
+          output: unknown
+          isError?: boolean
+        }
+      | {
+          id: string
+          threadId: string
+          turnId: string
+          role: "system"
+          status: "pending" | "allowed" | "denied" | "expired"
+          createdAt: string
+          finishedAt?: string
+          kind: "approval"
+          approvalId: string
+          toolName: string
+          summary: string
+        }
+      | {
+          id: string
+          threadId: string
+          turnId: string
+          role: "system"
+          status: "pending" | "running" | "completed" | "failed" | "aborted"
+          createdAt: string
+          finishedAt?: string
+          kind: "user_input"
+          inputId: string
+          prompt: string
+          questions?: Array<{
+            id: string
+            question: string
+            options: Array<{
+              label: string
+              description: string
+            }>
+          }>
+        }
+      | {
+          id: string
+          threadId: string
+          turnId: string
+          role: "system"
+          status: "pending" | "running" | "completed" | "failed" | "aborted"
+          createdAt: string
+          finishedAt?: string
+          kind: "error"
+          message: string
+          code?: string
+          details?: unknown
+        }
+    >
+    latestSeq?: number
+  }
+}
+
+export type ThreadGetResponse = ThreadGetResponses[keyof ThreadGetResponses]
+
 export type PermissionReplyData = {
   body?: {
     reply: "once" | "always" | "reject"
